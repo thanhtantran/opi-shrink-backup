@@ -4,12 +4,27 @@
 
 Bản repo này dùng `exclude.txt` cùng tùy chọn `-t` để loại trừ các đường dẫn khi sao lưu.
 
+## Hệ điều hành và filesystem tương thích
+
+Script được thiết kế cho Linux SBC; việc nhận diện bản phân phối chủ yếu để cấu hình chức năng tự mở rộng filesystem sau khi khởi động. Theo danh sách tương thích và phần nhận diện trong mã nguồn, các hệ điều hành có hỗ trợ tự mở rộng gồm:
+
+- Raspberry Pi OS (Trixie và các phiên bản cũ hơn)
+- Armbian
+- Manjaro ARM
+- DietPi
+- Arch Linux ARM
+- Kali ARM
+- Ubuntu Server ARM (Ubuntu vốn có thể tự mở rộng; tùy chọn `-e` tắt chức năng này trong ảnh)
+
+Trong script, Armbian được nhận diện qua `/etc/armbian-release` hoặc thông tin `armbian` trong `/etc/os-release`, sau đó liên kết dịch vụ `armbian-resize-filesystem.service` để tự mở rộng.
+
+Filesystem root được hỗ trợ là `ext4`, `f2fs` và `btrfs` có subvolume. Lưu ý: `f2fs` không hỗ trợ tự mở rộng lúc khởi động và không hỗ trợ thao tác resize khi cập nhật ảnh. Các hệ điều hành khác có thể vẫn chạy được chức năng tạo/cập nhật backup nếu đáp ứng yêu cầu Linux, filesystem và tiện ích phụ thuộc, nhưng script có thể báo hệ điều hành không xác định và không cấu hình tự mở rộng. Danh sách trên là các hệ điều hành được upstream nêu là đã kiểm thử/hỗ trợ autoexpansion; không nên hiểu là mọi phiên bản hay mọi phần cứng đều đã được kiểm thử.
+
 ## Yêu cầu
 
 - Linux và Bash.
 - Chạy bằng `root` (ví dụ qua `sudo`).
 - Các tiện ích hệ thống mà script sử dụng phải được cài đặt. README upstream liệt kê `fdisk`, `sfdisk`, `dd`, `parted`, `e2fsck`, `truncate`, `rsync` và công cụ `mkfs` tương ứng với filesystem; `sgdisk` cần khi bảng phân vùng GPT.
-- Filesystem gốc được hỗ trợ: `ext4`, `f2fs` hoặc `btrfs` (có subvolume). Tự mở rộng khi khởi động không hỗ trợ `f2fs`.
 
 ## Cài đặt/chạy
 
